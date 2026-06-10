@@ -1,5 +1,49 @@
 # Changelog
 
+## [1.16.0.0] - 2026-06-10
+
+## **Agent 16 ships. A film/media strategy front door that chains into the rest of gstack.**
+
+24&16 films runs `/a16` the way YC founders run `/office-hours`. Seven forcing questions adapted for slate decisions, distribution choice, festival timing, talent attachment, financing structure, and studio pitches. The output is a strategy doc the producer takes into a room, not a deck. When the question turns out to be software-shaped instead of slate-shaped, `/a16` routes mid-session into `/office-hours` and the design doc gets produced once instead of twice. When the strategy is solid and the next move is a pitch, it routes into `/plan-ceo-review` for expansion mode. When the next move is a production-management tool, it routes into `/plan-eng-review`. When the producer wants the full review gauntlet, it routes into `/autoplan`.
+
+### The numbers that matter
+
+Numbers come from `bun run gen:skill-docs --host all` after the new skill landed and `bun test test/touchfiles.test.ts test/skill-validation.test.ts test/gen-skill-docs.test.ts` against the rendered output.
+
+| Metric | Value |
+|---|---|
+| New skill folder | `a16/` (`SKILL.md.tmpl` + auto-generated `SKILL.md`) |
+| Rendered skill size | 1,631 lines / ~20.4K tokens (well under 40K ceiling) |
+| New gate-tier E2E test | `a16-forcing-energy` (Sonnet generator + Sonnet posture judge, ~$0.30/run) |
+| Forcing-question rubric reuse | `judgePosture('forcing', ...)` from `test/helpers/llm-judge.ts`, no new judge code |
+| Generator changes | zero (auto-discovered via `scripts/discover-skills.ts`) |
+| Hosts that picked it up automatically | claude, codex, factory, kiro, opencode, slate, cursor, openclaw, hermes, gbrain |
+| Free tests after the change | 711 pass, 1 pre-existing environmental fail (`detectBaseBranch` sandbox git config, unrelated) |
+
+The forcing-energy test holds `/a16` to the same two axes `/office-hours` holds itself to: stacking preserved (Q3 stays as a multi-pressure ask, not "who is your target viewer?"), and consequence matched to the domain (a producer's name on a theatrical window vs a viewer's Tuesday night vs an awards-room prestige play). The skill template hits ~20K rendered tokens, half the office-hours surface, because the YC pitch / resource pool / tier system lives in `/office-hours` and chains in when the question becomes product-shaped.
+
+### What this means for builders
+
+If you're making films, this is the front door. Run `/a16` before `/office-hours`. If you're making software at a studio (an audience-targeting tool, a release-window tracker, a screener portal), `/a16` figures that out and hands you off so the design doc gets produced once. If you're a studio team that isn't 24&16 films, the skill still works. The team name is attribution, not a runtime dependency, and the seven forcing questions apply to any film/media slate. Pull, run `bun run gen:skill-docs --host all`, and `/a16` is live.
+
+### Itemized changes
+
+#### Added
+
+- `a16/SKILL.md.tmpl` and auto-generated `a16/SKILL.md` plus generated copies for every gstack host (claude, codex, factory, kiro, opencode, slate, cursor, openclaw, hermes, gbrain). Tier-3 preamble (Search Before Building, repo-mode, full Voice, AskUserQuestion format). Voice triggers "agent sixteen", "twenty four sixteen", "two four one six".
+- Seven forcing questions framed for film/media decisions: audience reality (with comp-inflation guard), status-quo viewing, the exact viewer (desperate specificity), narrowest format wedge, observation & surprise, distribution future-fit, talent / IP stackability.
+- Six-mode decision selector (Slate / Distribution / Festival / Financing / Talent-IP / Studio Pitch) with smart routing tables that pick the highest-leverage questions per mode.
+- Phase 7 routing matrix: chains outbound into `/office-hours` (product-shaped questions), `/plan-ceo-review` (pitch shaping), `/plan-eng-review` (production tool builds), `/autoplan` (full review gauntlet). Five explicit paths plus a "next move is real-world action, give the assignment and stop" path so no skill gets manufactured where one isn't needed.
+- Banned Hollywood euphemism list inside the skill itself ("elevated," "prestige," "four-quadrant," "buzzy," "the algorithm loves this") so the agent names the genre, budget, audience, and platform instead of using filler.
+- `test/skill-e2e-a16.test.ts`: gate-tier forcing-energy regression mirroring the office-hours pattern.
+- `test/fixtures/mode-posture/a16-slate-pitch.md`: $4M elevated horror feature theatrical-vs-streamer slate-decision pitch fixture.
+- `test/helpers/touchfiles.ts`: one new entry in `E2E_TOUCHFILES` and `E2E_TIERS`.
+
+#### Changed
+
+- `README.md`: `/a16` added to the skill table next to `/office-hours` and to the `CLAUDE.md` skill enumeration block.
+- `VERSION` bumped to `1.16.0.0`.
+
 ## [1.15.0.0] - 2026-04-26
 
 ## **Real-PTY test harness ships. 11 plan-mode E2E tests, 23 unit tests, and 50K fewer tokens per invocation.**
