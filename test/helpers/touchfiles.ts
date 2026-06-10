@@ -73,6 +73,9 @@ export const E2E_TOUCHFILES: Record<string, string[]> = {
   'office-hours-forcing-energy':  ['office-hours/**', 'scripts/resolvers/preamble.ts', 'test/fixtures/mode-posture/**', 'test/helpers/llm-judge.ts'],
   'office-hours-builder-wildness': ['office-hours/**', 'scripts/resolvers/preamble.ts', 'test/fixtures/mode-posture/**', 'test/helpers/llm-judge.ts'],
 
+  // Agent 16 (film/media strategy front door)
+  'a16-forcing-energy':            ['a16/**', 'scripts/resolvers/preamble.ts', 'test/fixtures/mode-posture/**', 'test/helpers/llm-judge.ts'],
+
   // Plan reviews
   'plan-ceo-review':                  ['plan-ceo-review/**'],
   'plan-ceo-review-selective':        ['plan-ceo-review/**'],
@@ -329,6 +332,9 @@ export const E2E_TIERS: Record<string, 'gate' | 'periodic'> = {
   'office-hours-spec-review': 'gate',
   'office-hours-forcing-energy': 'gate',       // V1.1 mode-posture regression gate (Sonnet generator)
   'office-hours-builder-wildness': 'gate',     // V1.1 mode-posture regression gate (Sonnet generator)
+
+  // Agent 16 (film/media strategy front door)
+  'a16-forcing-energy': 'gate',                // Mode-posture regression on film-context Q3 (Sonnet generator + Sonnet judge)
 
   // Plan reviews — gate for cheap functional, periodic for Opus quality
   'plan-ceo-review': 'periodic',
